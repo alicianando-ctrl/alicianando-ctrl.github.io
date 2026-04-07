@@ -1,0 +1,49 @@
+/* Estilos personalizados adicionales */
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Hover effects para las tarjetas */
+.bg-white {
+    transition: all 0.3s ease;
+}
+
+.bg-white:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Estilos para los gráficos */
+canvas {
+    max-height: 400px;
+}
+
+/* Scroll suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos responsivos adicionales */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+    
+    main {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+}
