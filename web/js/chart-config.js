@@ -19,6 +19,47 @@ function getMigrationMeta(payload) {
   };
 }
 
+function getBytesStats(payload) {
+  return {
+    downloaded: Number(payload.total_bytes_downloaded ?? 0),
+    uploaded: Number(payload.total_bytes_uploaded ?? 0),
+    migrated: Number(payload.total_bytes_migrated ?? 0),
+  };
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) {
+    return "0 B";
+  }
+
+  const units = ["B", "KB", "MB", "GB", "TB", "PB"];
+  const exponent = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1,
+  );
+  const value = bytes / 1024 ** exponent;
+  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+  return `${value.toFixed(digits)} ${units[exponent]}`;
+}
+
+function updateBytesDashboard(bytesStats) {
+  const downloadedValue = document.getElementById("downloadedBytesValue");
+  const uploadedValue = document.getElementById("uploadedBytesValue");
+  const migratedValue = document.getElementById("migratedBytesValue");
+
+  if (downloadedValue) {
+    downloadedValue.textContent = formatBytes(bytesStats.downloaded);
+  }
+
+  if (uploadedValue) {
+    uploadedValue.textContent = formatBytes(bytesStats.uploaded);
+  }
+
+  if (migratedValue) {
+    migratedValue.textContent = formatBytes(bytesStats.migrated);
+  }
+}
+
 function formatUpdatedAt(updatedAt) {
   if (!updatedAt) {
     return "--";
@@ -183,8 +224,10 @@ async function cargarDatos() {
     const payload = await response.json();
     const stats = getMigrationStats(payload);
     const meta = getMigrationMeta(payload);
+    const bytesStats = getBytesStats(payload);
     renderCharts(stats);
     updateDashboardMeta(meta);
+    updateBytesDashboard(bytesStats);
     console.log("Datos actualizados:", stats);
   } catch (error) {
     console.error("Error al cargar los datos de migración:", error);
